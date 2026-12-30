@@ -1,0 +1,59 @@
+[project]
+name = "vision-api"
+version = "0.1.0"
+description = "Smart Lens HUD vision API"
+requires-python = ">=3.12,<3.13"
+license = "AGPL-3.0-only"
+dependencies = [
+    "fastapi",
+    "httpx",
+    "psutil",
+    "pydantic>=2",
+    "pydantic-settings>=2",
+    "python-multipart",
+    "sqlite-vec==0.1.9",
+    "uvicorn[standard]",
+]
+
+[dependency-groups]
+dev = ["anyio", "mypy", "pytest", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vision_api"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "ANN", "S", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[tool.mypy]
+strict = true
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+# psutil ships no type information, and one call does not justify a stubs package.
+module = "psutil"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+filterwarnings = [
+    "error",
+    # Starlette's test client now prefers httpx2. The project specifies httpx, which still works.
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]
+markers = [
+    "live: calls a real cloud provider",
+    "hardware: needs a camera or model weights",
+]

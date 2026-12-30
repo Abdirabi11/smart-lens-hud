@@ -1,0 +1,288 @@
+{
+  "NOT_IN_GUIDE": "Not in material guide",
+  "enums": {
+    "Mode": [
+      "explore_prompt_free",
+      "find_text_prompt"
+    ],
+    "MaterialCategory": [
+      "ceramic",
+      "electronics",
+      "glass",
+      "metal",
+      "plastic",
+      "textile",
+      "unknown",
+      "wood"
+    ],
+    "Confidence": [
+      "high",
+      "low",
+      "medium"
+    ],
+    "GuideSection": [
+      "cleaning",
+      "hazards",
+      "heat_safety",
+      "recycling",
+      "verification",
+      "visual_cues"
+    ],
+    "InspectionStatus": [
+      "degraded",
+      "none",
+      "queued",
+      "ready",
+      "running"
+    ],
+    "ProviderName": [
+      "detector_only",
+      "gemini",
+      "local_mlx",
+      "mock"
+    ],
+    "ProviderState": [
+      "live",
+      "mock",
+      "no_consent",
+      "offline",
+      "rate_limited"
+    ],
+    "ErrorCode": [
+      "bad_origin",
+      "file_too_large",
+      "invalid_model_output",
+      "mode_switch_in_progress",
+      "provider_timeout",
+      "provider_unavailable",
+      "rate_limited",
+      "track_not_found",
+      "unsupported_media"
+    ]
+  },
+  "models": {
+    "FrameTelemetryEvent": {
+      "type": "frame",
+      "frame_id": 4294967295,
+      "epoch": 3,
+      "captured_at": "2026-01-02T03:04:05Z",
+      "width": 1280,
+      "height": 720,
+      "mode": "explore_prompt_free",
+      "active_model": "example-model",
+      "device": "mps",
+      "fps": 24.5,
+      "inference_ms": 31.5,
+      "dropped_frames": 2,
+      "cache_hit_pct": 50.0,
+      "last_vlm_latency_ms": null,
+      "provider_state": "mock",
+      "requests_left_today": 450,
+      "detections": [
+        {
+          "track_id": 12,
+          "class_name": "mug",
+          "confidence": 0.75,
+          "xyxy": [
+            0.25,
+            0.25,
+            0.5,
+            0.75
+          ],
+          "mask_polygon": [
+            [
+              0.25,
+              0.25
+            ],
+            [
+              0.5,
+              0.25
+            ],
+            [
+              0.5,
+              0.75
+            ]
+          ],
+          "is_stable": true,
+          "inspection_status": "ready"
+        },
+        {
+          "track_id": null,
+          "class_name": "pen",
+          "confidence": 0.5,
+          "xyxy": [
+            0.0,
+            0.0,
+            0.5,
+            1.0
+          ],
+          "mask_polygon": null,
+          "is_stable": false,
+          "inspection_status": "none"
+        }
+      ]
+    },
+    "InspectionEvent": {
+      "type": "inspection",
+      "epoch": 3,
+      "result": {
+        "track_id": 12,
+        "object_name": "mug",
+        "likely_material": "glazed ceramic",
+        "material_category": "ceramic",
+        "confidence": "medium",
+        "visual_clues": [
+          "glossy glaze",
+          "unglazed foot ring"
+        ],
+        "verification_clue": "Tap it gently: ceramic rings, plastic sounds dull.",
+        "safety_or_care_note": "Wash with mild soap.",
+        "citations": [
+          {
+            "chunk_key": "ceramic-stoneware#verification",
+            "title": "Ceramic and stoneware",
+            "section": "verification",
+            "quote": "Tap it gently: ceramic rings, plastic sounds dull.",
+            "source_url": "https://example.com/ceramic"
+          },
+          {
+            "chunk_key": "ceramic-stoneware#cleaning",
+            "title": "Ceramic and stoneware",
+            "section": "cleaning",
+            "quote": "Wash with mild soap.",
+            "source_url": null
+          }
+        ],
+        "provider": "mock",
+        "latency_ms": 12.5,
+        "cached": false,
+        "status": "ok",
+        "status_reason": null
+      }
+    },
+    "ModeEvent": {
+      "type": "mode",
+      "state": "switching",
+      "mode": "find_text_prompt",
+      "epoch": 4,
+      "message": null
+    },
+    "AskObjectRequest": {
+      "track_id": 12,
+      "question": "How do I clean it?"
+    },
+    "AskObjectResponse": {
+      "track_id": 12,
+      "question": "How do I clean it?",
+      "answer": "Wash with mild soap.",
+      "answer_type": "guide",
+      "citations": [
+        {
+          "chunk_key": "ceramic-stoneware#cleaning",
+          "title": "Ceramic and stoneware",
+          "section": "cleaning",
+          "quote": "Wash with mild soap.",
+          "source_url": null
+        }
+      ],
+      "provider": "mock",
+      "latency_ms": 8.5,
+      "cached": true,
+      "status": "ok"
+    },
+    "ModeSwitchRequest": {
+      "mode": "find_text_prompt",
+      "classes": [
+        "mug",
+        "plastic bottle"
+      ]
+    },
+    "ModeSwitchResponse": {
+      "mode": "find_text_prompt",
+      "classes": [
+        "mug"
+      ],
+      "active_model": "example-model",
+      "epoch": 4,
+      "load_ms": 850.5
+    },
+    "DemoUploadResponse": {
+      "source": "image",
+      "epoch": 5,
+      "width": 960,
+      "height": 540,
+      "duration_s": null
+    },
+    "SceneSnapshot": {
+      "epoch": 3,
+      "mode": "explore_prompt_free",
+      "captured_at": "2026-01-02T03:04:05Z",
+      "is_live": true,
+      "objects": [
+        {
+          "track_id": 12,
+          "class_name": "mug",
+          "detector_confidence": 0.75,
+          "xyxy": [
+            0.25,
+            0.25,
+            0.5,
+            0.75
+          ],
+          "last_seen_at": "2026-01-02T03:04:05Z",
+          "inspection": null
+        }
+      ]
+    },
+    "GuideSearchResponse": {
+      "query": "clean ceramic",
+      "in_guide": true,
+      "hits": [
+        {
+          "chunk_key": "ceramic-stoneware#cleaning",
+          "title": "Ceramic and stoneware",
+          "section": "cleaning",
+          "card_text": "Wash with mild soap.",
+          "content": "Wash with mild soap and a soft sponge.",
+          "source_url": null,
+          "rrf_score": 0.03125,
+          "vec_similarity": 0.75,
+          "vec_rank": 1,
+          "keyword_rank": null
+        }
+      ]
+    },
+    "HealthResponse": {
+      "status": "ok",
+      "camera": "stopped",
+      "active_model": null,
+      "device": "cpu",
+      "provider_state": "mock",
+      "cloud_consent": false,
+      "guide_chunks": 0,
+      "rss_mb": 64.5,
+      "requests_left_today": null
+    },
+    "ErrorResponse": {
+      "code": "rate_limited",
+      "message": "Gemini free-tier budget reached. Showing detector-only information.",
+      "retry_after_s": 21.5,
+      "fallback": {
+        "track_id": 12,
+        "object_name": "mug",
+        "likely_material": "unknown",
+        "material_category": "unknown",
+        "confidence": "low",
+        "visual_clues": [],
+        "verification_clue": "Not in material guide",
+        "safety_or_care_note": "Not in material guide",
+        "citations": [],
+        "provider": "detector_only",
+        "latency_ms": 4.1,
+        "cached": false,
+        "status": "degraded",
+        "status_reason": "rate_limited"
+      }
+    }
+  }
+}

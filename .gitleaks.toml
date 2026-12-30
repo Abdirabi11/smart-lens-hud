@@ -1,0 +1,14 @@
+title = "smart-lens-hud"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Local secrets, dependencies, build output and model weights. All are gitignored."
+paths = [
+  '''(^|/)\.env$''',
+  '''(^|/)\.venv/''',
+  '''(^|/)node_modules/''',
+  '''(^|/)\.next/''',
+  '''(^|/)weights/''',
+]

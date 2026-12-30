@@ -1,0 +1,33 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local models and data
+services/vision-api/weights/
+services/vision-api/data/
+
+.DS_Store
+
+# folders
+/docs
+
+# Local planning docs and assistant rules
+docs/
+!docs/mcp-setup.md
+Rules.md
+PROJECT-RULES.md
